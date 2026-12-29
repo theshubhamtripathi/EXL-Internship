@@ -8,7 +8,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+import org.springframework.data.domain.Page;
 @RestController
 @RequestMapping("/api/employees")
 public class EmployeeController {
@@ -26,6 +26,15 @@ public class EmployeeController {
     @GetMapping("/{id}")
     public EmployeeDTO getById(@PathVariable Long id) {
         return service.getById(id);
+    }
+
+    @GetMapping("/search")
+    public Page<EmployeeDTO> search(
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false) String skill,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
+        return service.search(search, skill, page, size);
     }
 
     @PostMapping

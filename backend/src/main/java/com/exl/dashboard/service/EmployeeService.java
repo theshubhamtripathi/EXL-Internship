@@ -4,7 +4,8 @@ import com.exl.dashboard.dto.EmployeeDTO;
 import com.exl.dashboard.model.Employee;
 import com.exl.dashboard.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import java.util.List;
 
 @Service
@@ -51,4 +52,12 @@ public class EmployeeService {
     private EmployeeDTO toDTO(Employee e) {
         return new EmployeeDTO(e.getEmployeeId(), e.getEmployeeName(), e.getEmail(), e.getDesignation(), e.getPrimarySkill());
     }
+
+    public Page<EmployeeDTO> search(String search, String skill, int page, int size) {
+        String cleanSearch = (search == null || search.isBlank()) ? null : search.trim();
+        String cleanSkill = (skill == null || skill.isBlank()) ? null : skill.trim();
+        return repository.searchEmployees(cleanSearch, cleanSkill, PageRequest.of(page, size))
+                .map(this::toDTO);
+    }
+
 }
